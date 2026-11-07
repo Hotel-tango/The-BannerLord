@@ -28,6 +28,8 @@ def error(code="N/A", function="N/A", fatal=False, message="N/A", unusual=False)
     # 1: Issue with a variable having a string not accepted when expecting one, causing a fail in the function.
     # 2: Variable value has gone into a range not accepted.
 
+global debugging
+
 class Player:
 
     def __init__(self, name):
@@ -346,15 +348,21 @@ def battle(defender, attacker):
         print(defender)
     elif defender == player:
         print(f"{attacker} is attacking you!")
-        print(defender)
+        print(attacker)
     else:
         error(fatal=True, message="Defender and attackers are both NPCs")
 
 def debug():
     debug_town = Town("John's town", True, True, True, True, True, "John Doe", "Kingdom of John", 10)
     debug_enemy = Enemy("Jane Doe", 10, 2)
+    debugging = True
     while debugging == True:
+        if player.alive == False:
+            debugging = False
+            break
         print("")
+        print(player.alive)
+        print(debugging)
         print(f"Debug commands: \n"
             "1: Player skill point test\n"
             "2: Inventory test\n"
@@ -448,6 +456,7 @@ def debug():
             Plate: 80
             """)
         elif debugging == False or debug_choice == "n":
+            debugging = False
             print("Exiting debug mode")
             print("")
             print("")
@@ -502,4 +511,7 @@ while running == True:
         debugging = True
     else:
         debugging = False
+    if player.alive == False:
+        running = False
+        break
     debug()
