@@ -1,3 +1,4 @@
+# The Bannerlord
 import random as r
 import time as t
 import json as j
@@ -205,12 +206,24 @@ class Enemy:
         self.tier = tier
         self.tactic_skill = tactic_skill
         self.party_limit = tier * 25
+        self.get_troops()
 
     def __str__(self):
         return(f"Name: {self.name}\n"
               f"Tier: {self.tier}\n"
               f"Tactics Skill: {self.tactic_skill}\n"
               f"Party Limit: {self.party_limit}\n")
+              
+    def get_troops(self):
+        self.troops = r.randint((self.party_limit - 50), self.party_limit)
+        # WiP
+        #recruits = (self.troops / )
+        #militias = 
+        #warriors = 
+        #veterans = 
+        #man_at_armss = 
+        #knights = 
+
 
 class Item:
     def __init__(self, name, damage, hp_restore, value):
@@ -370,6 +383,7 @@ def debug():
             "4: Crash error test\n"
             "5: Unusual error test\n"
             "6: Town test\n"
+            "7: Battle test\n"
             "print: Prints information about: town, player\n"
             "give dev weapon: Gives an overpowered weapon\n"
             "give dev consumable: Gives an overpowered consumable\n"
@@ -403,6 +417,8 @@ def debug():
             print("")
             print(debug_town)
             debug_town.options()
+        elif debug_choice == "7":
+            Jane_Doe = Enemy("Jane Doe", int(input("Tier (Must be integer, increases party size and strength)> ")), )
         elif debug_choice == "print":
             print(player)
             print("")
