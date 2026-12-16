@@ -346,7 +346,7 @@ class Town:
             else:
                 loop = False
         for i in range(recruitment_amount):
-            player.party.append("Recruit")
+            player_hero.party.append("Recruit")
             self.available_recruits -= 1
         print(f"recruited {recruitment_amount} recruits")
         print("")
@@ -356,25 +356,61 @@ def world_map():
     print(f"You're currently {current_loc}")
 
 def battle(defender, attacker):
-    if attacker == player:
+    if attacker == player_hero:
         print(f"You're attacking {defender}.")
         print(defender)
-    elif defender == player:
+    elif defender == player_hero:
         print(f"{attacker} is attacking you!")
         print(attacker)
     else:
         error(fatal=True, message="Defender and attackers are both NPCs")
 
+
+print("Welcome to")
+print(R"""
+  ________            ____                              __                   __
+ /_  __/ /_  ___     / __ )____ _____  ____  ___  _____/ /   ____  _________/ /
+  / / / __ \/ _ \   / __  / __ `/ __ \/ __ \/ _ \/ ___/ /   / __ \/ ___/ __  / 
+ / / / / / /  __/  / /_/ / /_/ / / / / / / /  __/ /  / /___/ /_/ / /  / /_/ /  
+/_/ /_/ /_/\___/  /_____/\__,_/_/ /_/_/ /_/\___/_/  /_____/\____/_/   \__,_/   
+""")
+print("""
+      
+
+""")
+
+# Initializing classes
+#player = Player("Jelly Doe")
+
+recruit = Soldier("Recruit", 1)
+militia = Soldier("Militia", 2)
+warrior = Soldier("Warrior", 3)
+veteran = Soldier("Veteran", 4)
+man_at_arms = Soldier("Man-at-Arms", 5)
+knight = Soldier("Knight", 6)
+
+# Events
+
+def bandit_attack():
+    bandit_1 = Enemy("golbin", player_hero.tier, 5)
+    battle(player_hero, bandit_1)
+
+# Main loop
+
+def event_maker():
+    pass
+
 def debug():
+    global debugging
     debug_town = Town("John's town", True, True, True, True, True, "John Doe", "Kingdom of John", 10)
     debug_enemy = Enemy("Jane Doe", 10, 2)
-    debugging = True
+    #debugging = True
     while debugging == True:
-        if player.alive == False:
+        if player_hero.alive == False:
             debugging = False
             break
         print("")
-        print(player.alive)
+        print(player_hero.alive)
         print(debugging)
         print(f"Debug commands: \n"
             "1: Player skill point test\n"
@@ -390,22 +426,23 @@ def debug():
             "take damage: Take damage\n"
             "add party: Adds a dummy to the party\n"
             "armours: Prints all armours and their stats\n"
+            "events: Gives a list of events\n"
             "\n"
             "To exit debug mode, type n\n")
         debug_choice = input("Debug choice: ")
         if debug_choice == "1":
             print("")
-            player.skill_p = 5
-            print(player.tactics_skill)
-            print(player.max_hp)
-            player.skill_point_question()
-            print(player.tactics_skill)
-            print(player.max_hp)
+            player_hero.skill_p = 5
+            print(player_hero.tactics_skill)
+            print(player_hero.max_hp)
+            player_hero.skill_point_question()
+            print(player_hero.tactics_skill)
+            print(player_hero.max_hp)
         elif debug_choice == "2":
                     print("")
                     obj = Item("dev object", 5, 5, 5)
-                    player.inventory.append(obj)
-                    print(f"Inventory: {', '.join(str(item) for item in player.inventory)}\n")
+                    player_hero.inventory.append(obj)
+                    print(f"Inventory: {', '.join(str(item) for item in player_hero.inventory)}\n")
         elif debug_choice == "3":
             print("")
             error(0, "John Debug's place of residence")
@@ -420,7 +457,7 @@ def debug():
         elif debug_choice == "7":
             Jane_Doe = Enemy("Jane Doe", int(input("Tier (Must be integer, increases party size and strength)> ")), )
         elif debug_choice == "print":
-            print(player)
+            print(player_hero)
             print("")
             print("Was (player) now (enemy)")
             print("")
@@ -455,14 +492,14 @@ def debug():
             print(knight)
         elif debug_choice == "give dev weapon":
             dev_weapon = Item("dev weapon", 500, 0, 5000)
-            player.inventory.append(dev_weapon)
+            player_hero.inventory.append(dev_weapon)
         elif debug_choice == "give dev consumable":
             dev_consumable = Item("dev consumable", 0, 500, 500)
-            player.inventory.append(dev_consumable)
+            player_hero.inventory.append(dev_consumable)
         elif debug_choice == "take damage":
-            player.take_damage(int(input("Damage amount > ")), "Jane Doe", bool(input("blunt? (type anything for yes, nothing for no) >")))
+            player_hero.take_damage(int(input("Damage amount > ")), "Jane Doe", bool(input("blunt? (type anything for yes, nothing for no) >")))
         elif debug_choice == "add party":
-            player.party.append("Dummy")
+            player_hero.party.append("Dummy")
         elif debug_choice == "armours":
             print("""
             Rags: 0
@@ -471,6 +508,13 @@ def debug():
             Lamellar: 65
             Plate: 80
             """)
+        elif debug_choice == "events":
+            print("""
+            1: bandit attack
+            """)
+            debug_choice = input("> ")
+            if debug_choice == "1":
+                bandit_attack()
         elif debugging == False or debug_choice == "n":
             debugging = False
             print("Exiting debug mode")
@@ -496,33 +540,10 @@ def debug():
         else:
             pass
 
-print("Welcome to")
-print(R"""
-  ________            ____                              __                   __
- /_  __/ /_  ___     / __ )____ _____  ____  ___  _____/ /   ____  _________/ /
-  / / / __ \/ _ \   / __  / __ `/ __ \/ __ \/ _ \/ ___/ /   / __ \/ ___/ __  / 
- / / / / / /  __/  / /_/ / /_/ / / / / / / /  __/ /  / /___/ /_/ / /  / /_/ /  
-/_/ /_/ /_/\___/  /_____/\__,_/_/ /_/_/ /_/\___/_/  /_____/\____/_/   \__,_/   
-""")
-print("""
-      
-
-""")
-
-# Initializing classes
-#player = Player("Jelly Doe")
-
-recruit = Soldier("Recruit", 1)
-militia = Soldier("Militia", 2)
-warrior = Soldier("Warrior", 3)
-veteran = Soldier("Veteran", 4)
-man_at_arms = Soldier("Man-at-Arms", 5)
-knight = Soldier("Knight", 6)
-
 running = True
 while running == True:
     current_loc = "Jane Town"
-    player = Player(str(input("Name your character: ")))
+    player_hero = Player(str(input("Name your character: ")))
     if input("Enter debug mode (y/n): ") == "y":
         debugging = True
     else:
